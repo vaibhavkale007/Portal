@@ -5,9 +5,14 @@ import { getAdminJobs, getAllJobs, getJobById, postJob } from "../controllers/jo
 const router = express.Router();
 
 router.route("/post").post(isAuthenticated, postJob);
-router.route("/get").get(isAuthenticated, getAllJobs);
+
+// ✅ Make public (remove isAuthenticated)
+router.route("/get").get(getAllJobs);
+
+// 🔐 Keep admin-only protected
 router.route("/getadminjobs").get(isAuthenticated, getAdminJobs);
+
+// 🔐 Keep single job protected (optional; you can make this public too if you want)
 router.route("/get/:id").get(isAuthenticated, getJobById);
 
 export default router;
-
