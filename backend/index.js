@@ -9,8 +9,12 @@ import userRoute from "./routes/user.route.js";
 import companyRoute from "./routes/company.route.js";
 import jobRoute from "./routes/job.route.js";
 import applicationRoute from "./routes/application.route.js";
+import path from "node:path";
+
 
 const app = express();
+
+const __dirname=path.resolve();
 
 // middleware
 app.use(express.json());
@@ -31,6 +35,14 @@ app.use("/api/v1/user", userRoute);
 app.use("/api/v1/company", companyRoute);
 app.use("/api/v1/job", jobRoute);
 app.use("/api/v1/application", applicationRoute);
+
+app.use(express.static(path.join(__dirname,"/frontend/dist")
+));
+
+app.get('*',(_,res)=>{
+  res.sendFile(path.resolve(__dirname,"frontend","dist","index.html"))
+});
+
 
 app.listen(PORT, async () => {
   await connectDB();
