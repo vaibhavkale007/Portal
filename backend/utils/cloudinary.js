@@ -1,5 +1,4 @@
-import dotenv from "dotenv";
-dotenv.config(); // 👈 ensure env vars are loaded here
+import "../utils/env.js";
 
 import { v2 as cloudinary } from "cloudinary";
 

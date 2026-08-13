@@ -1,5 +1,4 @@
-import dotenv from "dotenv";
-dotenv.config(); // ✅ must be at the very top
+import "./utils/env.js";
 
 import express from "express";
 import cookieParser from "cookie-parser";
@@ -10,11 +9,12 @@ import companyRoute from "./routes/company.route.js";
 import jobRoute from "./routes/job.route.js";
 import applicationRoute from "./routes/application.route.js";
 import path from "node:path";
+import { PROJECT_ROOT } from "./utils/env.js";
 
 
 const app = express();
 
-const __dirname=path.resolve();
+const __dirname = PROJECT_ROOT;
 
 // middleware
 app.use(express.json());
